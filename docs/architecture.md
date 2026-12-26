@@ -40,7 +40,7 @@ composition. It must not become a second copy of either product's implementation
 ### `qwenpaw/`
 
 An unmodified upstream source reference. The runtime host is pip-installed
-QwenPaw `2.2.2.post1`; developing and installing the channel does not require
+QwenPaw `2.3.1.post1`; developing and installing the channel does not require
 editing this checkout or building its Console.
 
 ### `openclaw/`

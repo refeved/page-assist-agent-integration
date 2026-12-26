@@ -180,7 +180,7 @@ manage uncommitted work.
 In an existing QwenPaw Python environment:
 
 ```bash
-python -m pip install qwenpaw==2.2.2.post1
+python -m pip install qwenpaw==2.3.1.post1
 qwenpaw plugin install /path/to/qwenpaw-channel-page-assist
 ```
 
@@ -223,7 +223,7 @@ The build lands in `.output/chrome-mv3/`.
 
 `main` is the development line. Its `west.yml` follows active development refs:
 Page Assist tracks `feat/qwenpaw-remote-channel`, the plugin tracks `main`, and
-QwenPaw stays on the released tag `v2.2.2.post1`. `west update` checks those
+QwenPaw stays on the released tag `v2.3.1.post1`. `west update` checks those
 branches out directly, so commit and push in the project checkout before updating
 the manifest.
 

@@ -15,6 +15,12 @@
 > `qwenpaw-channel-page-assist-v0.1.1`，在集成的 `release/v0.1.1` 分支上组合，
 > `main` 跟踪开发分支。侧栏回复改用配置的 Agent 名称标识。
 >
+> 宿主基线（2026-12-26）：开发主线在 `west.yml` 中把 QwenPaw 移到正式稳定版
+> `v2.3.1.post1`（提交 `4f833b729b179b76714ddff5bd1fcb6385bdf652`），上述已发布组合仍固定
+> `v2.2.2.post1`。频道插件的生产代码无需为新宿主改动，只需在测试替身中补
+> `can_start_run`，其测试套件在两个宿主版本上均通过。第 15 节的源码链接在重新核对前
+> 仍固定在 `v2.2.2.post1` 提交。
+>
 > 界面中的 Provider 名称为 **Remote Agent**，QwenPaw 是首个后端实现；下文历史性的
 > “QwenPaw 模式”均指该 Provider。预览复用原生 header／composer 布局，并由
 > `provider-capabilities.ts` 统一判定能力，不挂载本地消息控制器。
@@ -928,3 +934,4 @@ QwenPaw
 | v2.1 | 2026-10-23 | 固定正式稳定版 v2.2.2.post1；重新核对发布源码；移除新版插件 SDK、事件总线和热重载依赖，改用稳定版 PawApp、TaskTracker、ApprovalService 与集中适配层 |
 | v2.2 | 2026-10-23 | 固定 Page Assist 正式版 v1.5.88；细化独立远程路由、组件复用、快照采集、Dexie v6、传输恢复、凭据备份排除、文件级改动和前端验证 |
 | v2.3 | 2026-11-03 | 记录已落地的 OpenClaw 第二宿主适配层：插件仓库、能力 profile、原生审批投影与浏览器端到端检查 |
+| v2.4 | 2026-12-26 | 开发主线宿主基线改为正式稳定版 v2.3.1.post1；核对频道插件生产代码无需改动（仅需补 `can_start_run` 测试桩），测试套件在两个宿主版本上均通过；记录宿主新增强依赖 `typesafe-sdk`（只替换 wheel 会漏装）；已发布基线仍固定 v2.2.2.post1 |

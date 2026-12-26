@@ -27,7 +27,7 @@ Chrome / Page Assist
 
 ### `qwenpaw/`
 
-仅作为未修改的上游源码参考。运行时宿主使用 pip 安装的 QwenPaw `2.2.2.post1`；
+仅作为未修改的上游源码参考。运行时宿主使用 pip 安装的 QwenPaw `2.3.1.post1`；
 开发和安装频道无需修改此检出或构建其 Console。
 
 ### `openclaw/`

@@ -19,6 +19,13 @@
 > `release/v0.1.1` branch while `main` tracks development branches. The side panel
 > labels replies with the configured Agent name.
 >
+> Host baseline (2026-12-26): the development line moves QwenPaw to official stable
+> `v2.3.1.post1` (commit `4f833b729b179b76714ddff5bd1fcb6385bdf652`) in `west.yml`,
+> while the released sets above stay pinned to `v2.2.2.post1`. The channel plugin
+> needed no production-code change for the new host — only a `can_start_run` stub in
+> its test double — and its suite passes on both hosts. The source links in section 15
+> stay pinned to the `v2.2.2.post1` commit until they are re-verified.
+>
 > The browser UI names this provider **Remote Agent**; QwenPaw is its first backend.
 > Historical "QwenPaw mode" references below mean that provider. The preview reuses
 > the native header/composer layout and `provider-capabilities.ts` capability gating
@@ -935,3 +942,4 @@ Upgrade only between official stable Releases and revalidate PawApp, identity pr
 | v2.1 | 2026-10-23 | Pinned official stable v2.2.2.post1; rechecked release source; removed dependencies on newer plugin SDK, event bus, and hot reload; adopted stable PawApp, TaskTracker, ApprovalService, and centralized adapter |
 | v2.2 | 2026-10-23 | Pinned official Page Assist v1.5.88; detailed separate remote routes, component reuse, snapshot capture, Dexie v6, transport recovery, credential backup exclusions, file-level changes, and frontend validation |
 | v2.3 | 2026-11-03 | Recorded the landed OpenClaw second-host adapter: its plugin repository, capability profile, native approval projection, and the browser end-to-end check |
+| v2.4 | 2026-12-26 | Moved the development-line host baseline to official stable v2.3.1.post1; verified the channel plugin needs no production-code change (only a `can_start_run` test stub) and that its suite passes on both hosts; recorded the host's new required dependency `typesafe-sdk`, which a wheel-only upgrade would miss; released baselines stay on v2.2.2.post1 |

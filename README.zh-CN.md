@@ -153,7 +153,7 @@ revision 为分支时 west 检出对应分支，为 tag 或提交时处于 detac
 在已有 QwenPaw Python 环境中：
 
 ```bash
-python -m pip install qwenpaw==2.2.2.post1
+python -m pip install qwenpaw==2.3.1.post1
 qwenpaw plugin install /path/to/qwenpaw-channel-page-assist
 ```
 
@@ -190,7 +190,7 @@ bun run build:chrome
 ## 分支与发布
 
 `main` 是开发主线，其 `west.yml` 跟踪各项目的活跃开发引用：Page Assist 跟踪
-`feat/qwenpaw-remote-channel`，插件跟踪 `main`，QwenPaw 固定在发布 tag `v2.2.2.post1`。
+`feat/qwenpaw-remote-channel`，插件跟踪 `main`，QwenPaw 固定在发布 tag `v2.3.1.post1`。
 `west update` 会直接检出这些分支，因此请先在项目仓库提交并推送，再更新清单。
 
 版本号在独立的发布分支上产生，而不是在 `main` 上改 revision：
