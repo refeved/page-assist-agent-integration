@@ -139,15 +139,15 @@ and
 ### Prebuilt downloads (optional)
 
 To skip building the extension, download the
-`page-assist-chrome-v0.1.2.zip` or `page-assist-edge-v0.1.2.zip` asset from
-[GitHub Releases](https://github.com/refeved/page-assist-agent-integration/releases/tag/v0.1.2)
+`page-assist-chrome-v0.1.3.zip` or `page-assist-edge-v0.1.3.zip` asset from
+[GitHub Releases](https://github.com/refeved/page-assist-agent-integration/releases/tag/v0.1.3)
 and unzip it. Each archive holds the unpacked extension root, so "Load unpacked
 extension" points directly at the unzipped directory. Both builds include the
 Remote Agent path. No Firefox package is released: Firefox lacks the Remote
 Agent entry entirely, so a Firefox build would only ship the stock local-model
 extension and adds no value to this release. The plugin needs no
 build; its tag archive
-`https://github.com/refeved/qwenpaw-channel-page-assist/archive/refs/tags/qwenpaw-channel-page-assist-v0.1.2.zip`
+`https://github.com/refeved/qwenpaw-channel-page-assist/archive/refs/tags/qwenpaw-channel-page-assist-v0.1.3.zip`
 can be unzipped and installed per the plugin README.
 
 ### Initialize
@@ -241,9 +241,32 @@ project checks out the pinned commit in detached HEAD.
 
 ## Release baseline
 
-Tag `v0.1.2` is the current release set. It lives on the `release/v0.1.2`
+Tag `v0.1.3` is the current release set. It lives on the `release/v0.1.3`
 branch, whose `west.yml` pins every project to a tag; `main` keeps tracking
 development refs:
+
+- QwenPaw `v2.2.2.post1`, commit `b6715daabaa4f966626317452980fb84b8be9ab9`
+- Page Assist fork tag `agent-usage-v0.1.3`, commit
+  `c1922c15c685db8a002db54a2ac633a1a3409f6c`
+- Plugin tag `qwenpaw-channel-page-assist-v0.1.3`, commit
+  `79245326a166ef3e814562329f31f37959e291c4`
+
+v0.1.3 promotes reply media: images the Agent sends back are previewed in the
+side panel, and every attachment, images included, comes with a download that
+keeps its original name, over the new optional `media` capability and the
+bearer-protected `GET /media/:id` route. It is also the first set whose host is
+not the one `main` tracks: the release pins `v2.2.2.post1` while `main` has
+moved on to `v2.3.1.post1`, and the plugin manifest's `qwenpaw_version` range,
+`2.2.2` inclusive to `2.4.0` exclusive, is what lets the same plugin load on
+both. To run this set, check out the `v0.1.3` tag and rerun `west update`;
+prebuilt artifacts are covered in "Prebuilt downloads" above.
+
+Tag `v0.1.2` promoted everything developed after v0.1.1: image/file/page-screenshot
+attachments (with step-down compression over the cap and one shrunk retry after
+a relay 413), in-browser approvals (composer popover, rendered in full,
+reconciled by 5-second polling), speech dictation, TTS playback, quick-prompt
+insertion, and the scroll fix that no longer blanks and rebuilds the transcript
+on submit.
 
 - QwenPaw `v2.2.2.post1`, commit `b6715daabaa4f966626317452980fb84b8be9ab9`
 - Page Assist fork tag `agent-usage-v0.1.2`, commit
@@ -251,20 +274,14 @@ development refs:
 - Plugin tag `qwenpaw-channel-page-assist-v0.1.2`, commit
   `6d08babef62e9d8c3ab5d05550924f1c71aa1d28`
 
-v0.1.2 promotes everything developed after v0.1.1: image/file/page-screenshot
-attachments (with step-down compression over the cap and one shrunk retry after
-a relay 413), in-browser approvals (composer popover, rendered in full,
-reconciled by 5-second polling), speech dictation, TTS playback, quick-prompt
-insertion, and the scroll fix that no longer blanks and rebuilds the transcript
-on submit. To run this set, check out the `v0.1.2` tag and rerun `west update`;
-prebuilt artifacts are covered in "Prebuilt downloads" above.
-
-**Not in any tagged set yet:** reply media (plugin `0.1.3`) — images the Agent sends
-back are previewed in the side panel and every attachment, images included, comes with
-a download that keeps its original name, over the new optional `media` capability and
-the bearer-protected `GET /media/:id` route. It lives on the development refs only, so
-the extension build must match the plugin build. Tagging `v0.1.3` means pinning both
-commits here and mirroring this paragraph.
+**Not in any tagged set yet:** the QwenPaw `v2.3.1.post1` host baseline, and the
+second host — the OpenClaw Gateway reference together with its
+`openclaw-channel-page-assist` channel plugin. `west update` on `main` checks all
+of them out and the plugin suite passes on `v2.3.1.post1`, but no release tag pins
+them, so a tagged set still reproduces the QwenPaw-only combination above. Tagging
+the next set means pinning the host that set is actually validated against and
+giving the OpenClaw plugin a version of its own: its `package.json` still reads
+`0.1.0`, which is why it stayed off the v0.1.3 manifest.
 
 Tag `v0.1.1` was the first set produced by the release-branch workflow. It
 labels side-panel replies with the configured Agent name instead of a fixed
