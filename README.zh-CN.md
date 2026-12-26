@@ -93,36 +93,32 @@ Manage Models 并列。截图为中文界面，组件与协议名称保持英文
 ## 工作区组成
 
 本仓库通过一个可复现的 west 工作区，协调 Page Assist 浏览器扩展与 Agent 宿主适配。
-工作区包含六个相互独立的 Git 仓库：
+工作区包含四个相互独立的 Git 仓库：
 
 | 路径 | 职责 |
 | --- | --- |
 | `integration/` | 本仓库：west 清单、架构、共享 API 契约及跨仓库检查 |
 | `qwenpaw/` | 未修改的 QwenPaw 上游源码参考；运行插件不需要此检出 |
-| `openclaw/` | 未修改的 OpenClaw Gateway 上游源码参考，以 clone depth 1 拉取 |
 | [`qwenpaw-channel-page-assist/`](https://github.com/refeved/qwenpaw-channel-page-assist) | 独立安装、在宿主进程内运行的 Page Assist 频道插件 |
-| [`openclaw-channel-page-assist/`](https://github.com/refeved/openclaw-channel-page-assist) | OpenClaw Gateway 的 Page Assist 频道插件；同一契约上的第二个宿主 |
 | `page-assist/` | Page Assist Fork，包含 Remote Agent Provider 界面和传输层；QwenPaw 是首个后端 |
 
-五个项目检出是 west project，**不是 Git submodule**。`west.yml` 记录它们的来源 URL
-和版本：QwenPaw 指向官方上游，OpenClaw 以 depth 1 指向其发布 tag，Page Assist 指向个人 Fork
-`refeved/page-assist-agent-usage`，两个插件分别指向
-[refeved/qwenpaw-channel-page-assist](https://github.com/refeved/qwenpaw-channel-page-assist)
-与
-[refeved/openclaw-channel-page-assist](https://github.com/refeved/openclaw-channel-page-assist)。
+三个项目检出是 west project，**不是 Git submodule**。`west.yml` 记录它们的来源 URL
+和版本：QwenPaw 指向官方上游，Page Assist 指向个人 Fork
+`refeved/page-assist-agent-usage`，插件指向
+[refeved/qwenpaw-channel-page-assist](https://github.com/refeved/qwenpaw-channel-page-assist)。
 
 ## 快速开始
 
 ### 预编译下载（可选）
 
 不想本地构建扩展时，从
-[GitHub Releases](https://github.com/refeved/page-assist-agent-integration/releases/tag/v0.1.2)
-下载资产 `page-assist-chrome-v0.1.2.zip` 或 `page-assist-edge-v0.1.2.zip` 并解压。
+[GitHub Releases](https://github.com/refeved/page-assist-agent-integration/releases/tag/v0.1.3)
+下载资产 `page-assist-chrome-v0.1.3.zip` 或 `page-assist-edge-v0.1.3.zip` 并解压。
 每个压缩包内就是解压即用的扩展根目录，
 在浏览器扩展页选择“加载已解压的扩展程序”直接指向解压目录即可。两个构建都包含
 Remote Agent 入口。不发布 Firefox 包：Firefox 完全没有 Remote Agent 入口，
 构建出来只是原版本地模型扩展，对本发布组合没有价值。插件无需构建，可直接使用 tag 源码归档
-`https://github.com/refeved/qwenpaw-channel-page-assist/archive/refs/tags/qwenpaw-channel-page-assist-v0.1.2.zip`，
+`https://github.com/refeved/qwenpaw-channel-page-assist/archive/refs/tags/qwenpaw-channel-page-assist-v0.1.3.zip`，
 解压后按插件 README 安装。
 
 ### 初始化
@@ -153,7 +149,7 @@ revision 为分支时 west 检出对应分支，为 tag 或提交时处于 detac
 在已有 QwenPaw Python 环境中：
 
 ```bash
-python -m pip install qwenpaw==2.3.1.post1
+python -m pip install qwenpaw==2.2.2.post1
 qwenpaw plugin install /path/to/qwenpaw-channel-page-assist
 ```
 
@@ -206,25 +202,31 @@ bun run build:chrome
 
 ## 发布基线
 
-tag `v0.1.2` 是当前发布组合。它位于 `release/v0.1.2` 分支，该分支的 `west.yml`
+tag `v0.1.3` 是当前发布组合。它位于 `release/v0.1.3` 分支，该分支的 `west.yml`
 把每个 project 固定到 tag；`main` 继续跟踪开发引用：
+
+- QwenPaw `v2.2.2.post1`，提交 `b6715daabaa4f966626317452980fb84b8be9ab9`
+- Page Assist Fork tag `agent-usage-v0.1.3`，提交
+  `c1922c15c685db8a002db54a2ac633a1a3409f6c`
+- 插件 tag `qwenpaw-channel-page-assist-v0.1.3`，提交
+  `79245326a166ef3e814562329f31f37959e291c4`
+
+v0.1.3 把回复媒体转正：Agent 发回的图片可在侧栏预览，图片与文件都带保留原始文件名的
+下载入口，依赖新增的可选 `media` 能力与带 Bearer 鉴权的 `GET /media/:id` 路由。
+宿主仍固定在 `v2.2.2.post1`，而 `main` 已经推进到 `v2.3.1.post1`：插件清单声明的
+`qwenpaw_version` 下界为 `2.2.2`（含）、上界为 `2.4.0`（不含），因此该组合在两个
+宿主版本上都能加载。运行该组合时检出 `v0.1.3` tag 再执行 `west update`；
+预编译产物见上文「预编译下载」。
+
+tag `v0.1.2` 把 v0.1.1 之后的开发转正：图片／文件／网页截图附件（含超上限阶梯压缩与
+中继 413 压缩重试）、浏览器内审批（输入框审批按钮气泡、完整显示、5 秒轮询对账）、
+语音听写、TTS 朗读、快捷 Prompt 插入，以及提交不再清空重建消息列表的滚动修复。
 
 - QwenPaw `v2.2.2.post1`，提交 `b6715daabaa4f966626317452980fb84b8be9ab9`
 - Page Assist Fork tag `agent-usage-v0.1.2`，提交
   `afe8aa741a6420b8262904917820b87c668ffb1e`
 - 插件 tag `qwenpaw-channel-page-assist-v0.1.2`，提交
   `6d08babef62e9d8c3ab5d05550924f1c71aa1d28`
-
-v0.1.2 把 v0.1.1 之后的开发转正：图片／文件／网页截图附件（含超上限阶梯压缩与
-中继 413 压缩重试）、浏览器内审批（输入框审批按钮气泡、完整显示、5 秒轮询对账）、
-语音听写、TTS 朗读、快捷 Prompt 插入，以及提交不再清空重建消息列表的滚动修复。
-运行该组合时检出 `v0.1.2` tag 再执行 `west update`；预编译产物见上文
-「预编译下载」。
-
-**尚未纳入任何 tag：** 回复媒体（插件 `0.1.3`）——Agent 发回的图片可在侧栏预览，图片与
-文件都带保留原始文件名的下载入口，依赖新增的可选 `media` 能力与带 Bearer 鉴权的
-`GET /media/:id` 路由。它目前只存在于开发引用上，因此扩展必须与插件同批构建。发布
-`v0.1.3` 时需要在此固定两侧提交，并把本段同步到中英文文档。
 
 tag `v0.1.1` 是发布分支流程产出的首个组合：侧栏回复用配置的 Agent 名称标识，
 不再使用固定标签。
