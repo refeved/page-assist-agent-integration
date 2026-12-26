@@ -9,7 +9,7 @@ manifest:
   projects:
     - name: qwenpaw
       url: https://github.com/agentscope-ai/QwenPaw.git
-      revision: v2.2.2.post1
+      revision: v2.3.1.post1
       clone-depth: 1
       path: qwenpaw
 
